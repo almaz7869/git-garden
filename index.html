@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1e9">
+  <meta name="description" content="A visual, interactive sandbox for learning Git branches, staging, commits, and merges.">
+  <title>Git Garden — Grow a repository</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="brand-mark">g<span>✳</span></span><span>git garden<small>A VISUAL GIT PLAYGROUND</small></span></a>
+    <div class="top-actions"><span class="mode-pill"><i></i> SANDBOX MODE</span><button class="quiet-button" id="reset-button" title="Reset the example repository">Reset garden ↺</button></div>
+  </header>
+
+  <main id="top">
+    <section class="intro">
+      <div><div class="eyebrow"><span>✳</span> LEARN BY GROWING</div><h1>Plant ideas.<br><em>Grow your Git skills.</em></h1><p>Make a change, stage it, commit it, branch off, and bring it back. See every Git step take shape as a living commit map.</p></div>
+      <div class="lesson-card"><div class="lesson-icon">✺</div><div><span>YOUR MINI MISSION</span><b>Build a garden, one commit at a time.</b><small>Try editing a file, saving a commit, then growing a feature branch.</small></div></div>
+    </section>
+
+    <section class="workspace">
+      <section class="panel editor-panel">
+        <div class="panel-heading"><div><span class="step">01 — WORKSPACE</span><h2>The workbench</h2></div><span id="branch-pill" class="branch-pill">⑂ main</span></div>
+        <div class="file-row"><label for="file-select">FILE</label><select id="file-select" aria-label="Choose a project file"></select><span id="file-state" class="file-state">CLEAN</span></div>
+        <label class="editor-label" for="file-editor">Edit the file, then save your working change.</label>
+        <textarea id="file-editor" spellcheck="false" aria-label="File contents"></textarea>
+        <div class="workspace-actions"><button class="button secondary" id="save-button">Save working change</button><button class="button primary" id="stage-button">＋ Stage file</button></div>
+        <div class="staging"><div class="staging-head"><span>STAGED CHANGES</span><b id="staged-count">0 files</b></div><div id="staged-list" class="staged-list"><span class="muted">Nothing staged yet.</span></div></div>
+        <div class="commit-form"><label for="commit-message">COMMIT MESSAGE</label><div class="commit-row"><input id="commit-message" placeholder="Describe the change…" maxlength="72"><button class="button primary" id="commit-button" disabled>Commit</button></div></div>
+      </section>
+
+      <section class="panel map-panel">
+        <div class="panel-heading"><div><span class="step">02 — HISTORY</span><h2>Commit garden</h2></div><button id="help-button" class="help-button" aria-label="How Git Garden works">?</button></div>
+        <div class="map-legend"><span><i class="legend-dot main-dot"></i> main</span><span><i class="legend-dot feature-dot"></i> feature</span><span><i class="legend-ring"></i> HEAD</span></div>
+        <div id="commit-map" class="commit-map" aria-label="Repository commit history"></div>
+        <div class="branch-actions"><div class="branch-select-wrap"><label for="branch-select">CURRENT BRANCH</label><select id="branch-select" aria-label="Switch branch"></select></div><button id="new-branch-button" class="button secondary">＋ New branch</button><button id="merge-button" class="button primary">Merge branch…</button></div>
+        <div id="command-card" class="command-card"><span class="terminal-mark">›_</span><div><span>GIT COMMAND</span><code id="command-text">git status</code></div><button id="copy-command" aria-label="Copy Git command" title="Copy command">▢</button></div>
+      </section>
+    </section>
+
+    <section class="quick-guide"><div><span class="step">THE GIT LOOP</span><h2>Three steps. A little more confidence.</h2></div><div class="guide-step"><span>01</span><b>Change</b><small>Update your working files.</small></div><div class="guide-step"><span>02</span><b>Stage</b><small>Choose what goes in a commit.</small></div><div class="guide-step"><span>03</span><b>Commit</b><small>Save a snapshot you can revisit.</small></div></section>
+    <footer><span>GIT GARDEN · LEARN GIT VISUALLY</span><span>A safe simulation · Nothing runs on a real repository</span></footer>
+  </main>
+
+  <dialog id="app-dialog"><form method="dialog"><button class="close-button" aria-label="Close">×</button><div id="dialog-content"></div><div class="dialog-actions" id="dialog-actions"></div></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
